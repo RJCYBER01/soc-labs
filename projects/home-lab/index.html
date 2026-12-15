@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Enterprise Cybersecurity, Active Directory, and SIEM Home Lab built on VMware Workstation by Ravi Puri.">
-  <title>Enterprise Cybersecurity Home Lab | Ravi Puri</title>
+  <meta name="description" content="Enterprise Cybersecurity, Microsoft Entra ID, Active Directory, and SIEM Home Lab built by Ravi Puri.">
+  <title>Enterprise Cybersecurity &amp; IAM Home Lab | Ravi Puri</title>
   <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -29,7 +29,7 @@
       <div class="wrap">
         <div class="eyebrow">PROJECT 4 &middot; ACTIVE INFRASTRUCTURE</div>
         <h1>Enterprise Cybersecurity &amp; IAM Home Lab</h1>
-        <p>A segmented multi-VM VMware Workstation environment built for Active Directory administration, SIEM log correlation, policy-as-code testing, and authorized offensive validation.</p>
+        <p>A segmented VMware Workstation and Microsoft Entra ID environment built for cloud identity governance, Active Directory administration, SIEM log correlation, and authorized offensive validation.</p>
       </div>
     </section>
 
@@ -37,24 +37,27 @@
       <div class="wrap" style="display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; align-items: start;">
         <div>
           <h2>Objective</h2>
-          <p>Architect an isolated enterprise network (<code>192.168.81.0/24</code>) capable of simulating corporate identity lifecycles, endpoint telemetry, centralized SIEM alerting, and controlled adversary emulation.</p>
+          <p>Architect an isolated enterprise network (<code>192.168.81.0/24</code>) paired with a live Microsoft Entra ID tenant to simulate cloud and on-premises identity lifecycles, zero-trust access controls, centralized SIEM alerting, and controlled adversary emulation.</p>
 
-          <h2>Virtual Machine Topology</h2>
+          <h2>Core Stack &amp; Topology</h2>
           <div class="skill-list" style="margin-bottom: 1.5rem;">
-            <span>VMware Workstation</span>
-            <span>Windows Server 2025</span>
-            <span>Windows 11 Pro</span>
+            <span>Microsoft Entra ID</span>
+            <span>Conditional Access &amp; PIM</span>
+            <span>Graph PowerShell</span>
+            <span>Windows Server 2025 AD</span>
             <span>Wazuh SIEM</span>
+            <span>VMware Workstation</span>
             <span>Ubuntu 24.04 &amp; Docker</span>
             <span>Kali Linux 2026.2</span>
           </div>
 
           <h2>Implementation</h2>
-          <p><strong>1. Domain Controller &amp; DNS (<code>ABC-DC01</code> &mdash; <code>192.168.81.10</code>):</strong> Deployed Windows Server 2025 hosting the <code>abcenterprise.local</code> forest with DNS forwarders, reverse lookup zones, 11 department OUs, 14 user accounts, and 17 role-based security groups.</p>
-          <p><strong>2. Domain-Joined Endpoint (<code>ABC-WIN11-01</code>):</strong> Configured a Windows 11 Pro workstation joined to <code>abcenterprise.local</code> to validate Group Policy enforcement, authentication flows, and endpoint telemetry.</p>
-          <p><strong>3. Centralized SIEM (<code>ABC-WAZUH-24.04</code> &mdash; <code>192.168.81.20</code>):</strong> Deployed Wazuh SIEM to ingest security events, monitor authentication anomalies, and centralize detection rules.</p>
-          <p><strong>4. Policy &amp; Tooling Host (<code>ABC-TOOLS</code> &mdash; <code>192.168.81.30</code>):</strong> Provisioned an Ubuntu 24.04 Docker host running Open Policy Agent (OPA 1.0.0) for automated policy-gate testing.</p>
-          <p><strong>5. Adversary Emulation Node (<code>ABC-KALI</code>):</strong> Built a dedicated Kali Linux 2026.2 VM on the internal lab segment for authorized reconnaissance and detection validation.</p>
+          <p><strong>1. Microsoft Entra ID Governance &amp; Security Hardening:</strong> Configured a dedicated Entra ID tenant implementing four Conditional Access policies (admin MFA, all-user MFA, legacy authentication block, and FIDO2 break-glass), Privileged Identity Management (PIM) with eligible-only just-in-time admin elevation requiring MFA and justification, bulk CSV user provisioning, Graph PowerShell Joiner-Mover-Leaver (JML) automation, dynamic-group licensing conflict remediation, and security hardening that raised Identity Secure Score from 68 to 80.</p>
+          <p><strong>2. On-Premises Domain Controller &amp; DNS (<code>ABC-DC01</code> &mdash; <code>192.168.81.10</code>):</strong> Deployed Windows Server 2025 hosting the <code>abcenterprise.local</code> forest with DNS forwarders, reverse lookup zones, 11 department OUs, 14 user accounts, and 17 role-based security groups.</p>
+          <p><strong>3. Domain-Joined Endpoint (<code>ABC-WIN11-01</code>):</strong> Configured a Windows 11 Pro workstation joined to <code>abcenterprise.local</code> to validate Group Policy enforcement, authentication flows, and endpoint telemetry.</p>
+          <p><strong>4. Centralized SIEM (<code>ABC-WAZUH-24.04</code> &mdash; <code>192.168.81.20</code>):</strong> Deployed Wazuh SIEM to ingest security events, monitor authentication anomalies, and centralize detection rules.</p>
+          <p><strong>5. Policy &amp; Tooling Host (<code>ABC-TOOLS</code> &mdash; <code>192.168.81.30</code>):</strong> Provisioned an Ubuntu 24.04 Docker host running Open Policy Agent (OPA 1.0.0) for automated policy-gate testing.</p>
+          <p><strong>6. Adversary Emulation Node (<code>ABC-KALI</code>):</strong> Built a dedicated Kali Linux 2026.2 VM on the internal lab segment for authorized reconnaissance and detection validation.</p>
         </div>
 
         <aside class="card">
@@ -64,16 +67,16 @@
               <strong>Active &amp; Expanding</strong>
             </div>
             <div>
-              <div class="meta">Hypervisor</div>
-              <strong>VMware Workstation</strong>
+              <div class="meta">Cloud Identity</div>
+              <strong>Microsoft Entra ID (PIM, CA, Graph)</strong>
             </div>
             <div>
-              <div class="meta">Lab Domain</div>
-              <strong>abcenterprise.local</strong>
+              <div class="meta">On-Prem Domain</div>
+              <strong>abcenterprise.local (VMware)</strong>
             </div>
             <div>
               <div class="meta">Core Stack</div>
-              <strong>Server 2025, Wazuh, Docker/OPA, Kali 2026.2</strong>
+              <strong>Entra ID, Server 2025, Wazuh, Docker/OPA, Kali</strong>
             </div>
             <div>
               <div class="meta">Next Milestones</div>
